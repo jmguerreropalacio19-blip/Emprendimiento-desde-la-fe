@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Emprendiendo desde la fe: taller de oración para emprendedores. 12 sesiones que unen oración, Palabra y herramientas de gerencia. COV Mar Adentro 2026.">
+<meta name="description" content="Emprendiendo desde la fe: taller de oración para emprendedores. 12 sesiones que unen oración, Palabra y herramientas de gerencia, y terminan en un plan de negocio estructurado. COV Mar Adentro 2026.">
 <title>Emprendiendo desde la fe</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
@@ -60,6 +60,19 @@ nav div a:hover{opacity:1;text-decoration:underline}
 .wheel small{font-size:15px;color:var(--soft);line-height:1.45;display:block;margin-top:4px}
 .hours{margin-top:16px;display:flex;height:40px;border-radius:10px;overflow:hidden;font-size:14px;font-weight:600;color:#fff}
 .hours span{display:flex;align-items:center;justify-content:center;padding:0 6px;text-align:center}
+.plan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,5vw,64px);align-items:start}
+.paths{display:grid;gap:14px;margin-top:22px}
+.paths div{border-left:3px solid var(--sea);padding:4px 0 4px 16px}
+.paths div:nth-child(2){border-color:var(--coral)}
+.paths b{display:block;font-size:18px}
+.doc{background:var(--card);border:1px solid var(--line);border-radius:6px 18px 18px 6px;box-shadow:inset 10px 0 0 var(--sea2);padding:24px 22px 18px 34px}
+.doc h3{font-size:26px;margin-bottom:4px}
+.doc .sub{font-size:15px;color:var(--soft);margin-bottom:12px}
+.doc ol{list-style:none;margin:0;padding:0;counter-reset:c}
+.doc li{display:grid;grid-template-columns:2em minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid var(--line);font-size:16px}
+.doc li::before{counter-increment:c;content:counter(c);font-family:Marcellus,serif;color:var(--sea);font-size:18px}
+.doc li span{font-size:13px;color:var(--soft);white-space:nowrap}
+.ses .ap{font-size:14px;font-weight:600;color:var(--coral);margin:0 0 8px}
 .grid12{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
 .ses{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 20px 16px;display:flex;flex-direction:column}
 .ses .n{font-family:Marcellus,serif;font-size:42px;line-height:1;color:var(--sea)}
@@ -101,7 +114,7 @@ textarea{min-height:96px;resize:vertical}
 footer{background:#10263a;color:#dbe4ec;font-size:15px}
 footer .in{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between}
 footer b{font-family:Marcellus,serif;font-weight:400;font-size:20px;color:#fff}
-@media(max-width:900px){.grid12{grid-template-columns:repeat(2,minmax(0,1fr))}.how,.team,.formwrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.grid12{grid-template-columns:repeat(2,minmax(0,1fr))}.plan,.how,.team,.formwrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){nav div{display:none}.who,.grid12,.saints,.plist,.wheel{grid-template-columns:minmax(0,1fr)}form{grid-template-columns:minmax(0,1fr)}.hero{min-height:0}.hero .txt{padding-bottom:210px}.facts ul{grid-template-columns:repeat(2,minmax(0,1fr))}.facts strong{font-size:26px}.hours{font-size:12px}}
 @media(prefers-reduced-motion:no-preference){#boat{animation:rock 6s ease-in-out infinite;transform-origin:center bottom;transform-box:fill-box}@keyframes rock{50%{transform:rotate(-1.6deg) translateY(3px)}}}
 </style>
@@ -111,17 +124,17 @@ footer b{font-family:Marcellus,serif;font-weight:400;font-size:20px;color:#fff}
 
 <header class="hero" id="inicio">
   <svg id="scene" viewBox="0 0 1440 860" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
-  <nav><b>Emprendiendo desde la fe</b><div><a href="#para-quien">Para quién</a><a href="#como">Cómo funciona</a><a href="#sesiones">Sesiones</a><a href="#nosotros">Quiénes somos</a><a href="#inscripcion">Inscripción</a></div></nav>
+  <nav><b>Emprendiendo desde la fe</b><div><a href="#para-quien">Para quién</a><a href="#como">Cómo funciona</a><a href="#plan">Plan de negocio</a><a href="#sesiones">Sesiones</a><a href="#nosotros">Quiénes somos</a><a href="#inscripcion">Inscripción</a></div></nav>
   <div class="txt">
     <h1>Emprendiendo desde la fe</h1>
-    <p class="sub">Taller de oración para emprendedores. Doce encuentros para poner tu proyecto en manos de Dios y darle bases sólidas.</p>
+    <p class="sub">Taller de oración para emprendedores. Doce encuentros para poner tu proyecto en manos de Dios y salir con un plan de negocio estructurado.</p>
     <p class="verse">«Rema mar adentro y echen las redes» · <span style="white-space:nowrap">Lc 5, 4</span></p>
     <div class="cta"><a class="btn main" href="#inscripcion">Quiero participar</a><a class="btn ghost" href="#parrocos">Llevarlo a mi parroquia</a></div>
   </div>
   <div class="facts"><ul>
-    <li><strong>12</strong><span>sesiones semanales</span></li>
-    <li><strong>2 horas</strong><span>por encuentro</span></li>
+    <li><strong>12</strong><span>sesiones semanales de 2 h</span></li>
     <li><strong>3 meses</strong><span>de piloto en 2026</span></li>
+    <li><strong>1 plan</strong><span>de negocio estructurado</span></li>
     <li><strong>Gratuito</strong><span>servicio samaritano*</span></li>
   </ul></div>
 </header>
@@ -130,8 +143,8 @@ footer b{font-family:Marcellus,serif;font-weight:400;font-size:20px;color:#fff}
   <h2>Para quién es</h2>
   <p class="lead">Para laicos de la parroquia que se sienten llamados a emprender y quieren vivir su vida empresarial desde los valores del Evangelio.</p>
   <div class="who">
-    <article><h3>Quien sueña con emprender</h3><p>Tienes una idea o una inquietud y no sabes por dónde empezar. Aprenderás a discernirla en oración y a darle los primeros pasos con método.</p></article>
-    <article><h3>Quien ya emprendió</h3><p>Tu negocio está en marcha y enfrentas decisiones, crisis o cansancio. Encontrarás herramientas de gerencia y una comunidad que ora contigo.</p></article>
+    <article><h3>Quien sueña con emprender</h3><p>Tienes una idea o una inquietud y no sabes por dónde empezar. Aprenderás a discernirla en oración y saldrás con un plan de negocio para implementarla.</p></article>
+    <article><h3>Quien ya emprendió</h3><p>Tu negocio está en marcha y enfrentas decisiones, crisis o cansancio. Encontrarás herramientas de gerencia, una comunidad que ora contigo y un plan para ajustar tu negocio.</p></article>
     <article><h3>El párroco y su comunidad</h3><p>Una propuesta pastoral concreta para acompañar a los fieles en su trabajo diario, servida por laicos y sin costo para la parroquia.</p></article>
   </div>
 </div></section>
@@ -153,7 +166,36 @@ footer b{font-family:Marcellus,serif;font-weight:400;font-size:20px;color:#fff}
   </div>
 </div></section>
 
-<section class="band" id="sesiones"><div class="in">
+<section class="band" id="plan"><div class="in plan">
+  <div>
+    <h2>Lo que te llevas: tu plan de negocio</h2>
+    <p class="lead">Al terminar el taller cada participante tiene un plan de negocio estructurado, construido semana a semana, que sirve de hoja de ruta para lo que sigue.</p>
+    <p>Cada sesión aporta un capítulo. Entre encuentros trabajas el tuyo con las herramientas vistas, y en la última sesión lo presentas y lo pones en manos de Dios.</p>
+    <div class="paths">
+      <div><b>Si vas a emprender</b>Un plan para implementar tu proyecto paso a paso: qué ofrecer, a quién, cómo venderlo, cuánto cuesta y cómo arrancar.</div>
+      <div><b>Si ya emprendiste</b>Un plan para ajustar tu actividad: revisar tu modelo, tus finanzas, tu equipo y tus decisiones con una mirada nueva.</div>
+    </div>
+  </div>
+  <div class="doc" aria-label="Contenido del plan de negocio">
+    <h3>Plan de negocio</h3>
+    <p class="sub">Índice del documento que construyes durante el taller</p>
+    <ol>
+      <li>Propósito, misión y valores<span>Sesiones 1 y 2</span></li>
+      <li>Modelo de negocio, producto mínimo viable y bases legales<span>Sesión 3</span></li>
+      <li>Cliente y necesidades validadas<span>Sesión 4</span></li>
+      <li>Propuesta de valor y grupos de interés<span>Sesión 5</span></li>
+      <li>Plan de mercadeo y ventas<span>Sesión 6</span></li>
+      <li>Riesgos y plan de contingencia<span>Sesión 7</span></li>
+      <li>Plan operativo y criterios de decisión<span>Sesión 8</span></li>
+      <li>Equipo, liderazgo y cultura<span>Sesión 9</span></li>
+      <li>Plan financiero y presupuesto<span>Sesión 10</span></li>
+      <li>Impacto social y ambiental<span>Sesión 11</span></li>
+      <li>Mentores, buenas prácticas y presentación final<span>Sesión 12</span></li>
+    </ol>
+  </div>
+</div></section>
+
+<section class="band sandb" id="sesiones"><div class="in">
   <h2>Las 12 sesiones</h2>
   <p class="lead">Un camino que va de la vocación de emprender hasta los testigos que unieron santidad y empresa.</p>
   <div class="grid12" id="grid12"></div>
@@ -168,7 +210,7 @@ footer b{font-family:Marcellus,serif;font-weight:400;font-size:20px;color:#fff}
   </ul>
 </div></section>
 
-<section class="band sandb" id="nosotros"><div class="in team">
+<section class="band" id="nosotros"><div class="in team">
   <div>
     <h2>Quiénes somos</h2>
     <p class="lead">Diez católicos de profesiones distintas, unidos por la búsqueda de Dios.</p>
@@ -236,7 +278,8 @@ const S=[
 ["Cómo relacionarnos con el dinero desde la fe","Finanzas básicas, rentabilidad, reinversión y presupuestos","Mt 25, 14-30 · 2 Ts 3, 6-12","Somos administradores, no dueños. La rentabilidad ética es el oxígeno del negocio; honestidad tributaria y generosidad."],
 ["La empresa y el bien común","Responsabilidad social, impacto ambiental y economía de comunión","Mt 25, 35-40","Solidaridad y subsidiariedad según la Doctrina Social de la Iglesia: cuidar la Casa Común y el tejido social."],
 ["Casos de estudio: santos y testigos emprendedores","Benchmarking y modelado de buenas prácticas directivas","Hb 12, 1-2","Biografías que muestran que santidad y éxito empresarial pueden ir juntos, y mentores espirituales para el camino."]];
-document.getElementById('grid12').innerHTML=S.map((s,i)=>`<article class="ses"><div class="n">${i+1}</div><h3>${s[0]}</h3><div class="tec">${s[1]}</div><p class="pal">${s[2]}</p><details><summary>Ver resumen</summary><p>${s[3]}</p></details></article>`).join('');
+const P=["Propósito, misión y valores", "Socios, visión y valores", "Modelo de negocio y MVP", "Cliente y necesidades", "Propuesta de valor", "Mercadeo y ventas", "Riesgos y contingencia", "Plan operativo", "Equipo y liderazgo", "Plan financiero", "Impacto social y ambiental", "Presentación final del plan"];
+document.getElementById('grid12').innerHTML=S.map((s,i)=>`<article class="ses"><div class="n">${i+1}</div><h3>${s[0]}</h3><div class="tec">${s[1]}</div><p class="pal">${s[2]}</p><p class="ap">Aporte al plan: ${P[i]}</p><details><summary>Ver resumen</summary><p>${s[3]}</p></details></article>`).join('');
 
 // escena: amanecer en mar abierto con barca
 let seed=7;const r=()=>(seed=seed*16807%2147483647)/2147483647;
