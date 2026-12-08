@@ -238,7 +238,7 @@ footer b{font-family:Marcellus,serif;font-weight:400;font-size:20px;color:#fff}
     <h2>Inscripción</h2>
     <p class="lead">Déjanos tus datos y te contactaremos con la fecha y el lugar del próximo grupo.</p>
     <p>Si eres párroco o agente pastoral, marca esa opción y cuéntanos de tu parroquia para coordinar una visita.</p>
-    <p class="note">* Fechas, lugar y modalidad se confirman con cada parroquia.</p>
+    <p class="note">* Fechas, lugar y modalidad se confirman con cada parroquia. Tus datos llegan directamente al WhatsApp del equipo.</p>
   </div>
   <form id="f" novalidate>
     <div class="full"><label>Me inscribo como</label>
@@ -310,10 +310,17 @@ f.addEventListener('submit',async e=>{
   const v=id=>document.getElementById(id).value.trim();
   if(!v('nombre')||!v('tel')||!v('parroquia')){say('Por favor completa nombre, celular y parroquia.','err');return}
   if(!document.getElementById('ok').checked){say('Necesitamos tu autorización para contactarte.','err');return}
-  if(!db||!uid){say('Las inscripciones en línea se habilitarán muy pronto. Mientras tanto, pregunta por el taller en tu parroquia.','err');return}
+  const d={perfil:f.querySelector('input[name=perfil]:checked').value,nombre:v('nombre'),telefono:v('tel'),email:v('email'),ciudad:v('ciudad'),parroquia:v('parroquia'),idea:v('idea')};
   send.disabled=true;say('Enviando…');
+  if(!db||!uid){
+    const txt='Nueva inscripción - Emprendiendo desde la fe\nPerfil: '+d.perfil+'\nNombre: '+d.nombre+'\nCelular: '+d.telefono+'\nCorreo: '+(d.email||'-')+'\nCiudad: '+(d.ciudad||'-')+'\nParroquia: '+d.parroquia+'\nIdea: '+(d.idea||'-');
+    const q=new URLSearchParams({phone:'+573103955790',text:txt,apikey:'9143839'});
+    try{await fetch('https://api.callmebot.com/whatsapp.php?'+q.toString(),{mode:'no-cors'});f.reset();say('¡Gracias! Recibimos tu inscripción. Pronto te contactaremos. Dios te bendiga.','ok')}
+    catch(err){say('No se pudo enviar. Revisa tu conexión e intenta de nuevo.','err')}
+    send.disabled=false;return;
+  }
   try{
-    await db.collection('inscripciones').doc(uid).set({perfil:f.querySelector('input[name=perfil]:checked').value,nombre:v('nombre'),telefono:v('tel'),email:v('email'),ciudad:v('ciudad'),parroquia:v('parroquia'),idea:v('idea'),fecha:new Date().toISOString()});
+    await db.collection('inscripciones').doc(uid).set({...d,fecha:new Date().toISOString()});
     f.reset();say('¡Gracias! Recibimos tu inscripción. Pronto te contactaremos. Dios te bendiga.','ok');
   }catch(err){say('No se pudo enviar. Intenta de nuevo en un momento.','err')}
   send.disabled=false;

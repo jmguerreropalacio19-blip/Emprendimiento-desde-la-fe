@@ -6,5 +6,5 @@ Es una sola página estática (`index.html`), sin compilación. Se publica con G
 
 ## Pendientes
 
-- Conectar el formulario de inscripción (Google Forms, WhatsApp u otro servicio). Hoy muestra un aviso al enviar.
+- El formulario envía cada inscripción por WhatsApp con CallMeBot. La clave está en index.html; si alguien la abusa, genera otra en CallMeBot y reemplázala.
 - Confirmar fechas, lugar, contacto y si el taller es gratuito.
